@@ -17,7 +17,8 @@ function prefersSavingData(): boolean {
 }
 
 const controlClass =
-  'bg-ink/40 border-bg/35 text-bg inline-flex size-11 cursor-pointer items-center justify-center rounded-full border backdrop-blur-md transition-colors hover:bg-ink/60';
+  // Plain white icons, no circle; the soft shadow keeps them readable on bright sky.
+  'inline-flex size-12 cursor-pointer items-center justify-center text-white opacity-90 drop-shadow-[0_1px_3px_rgba(0,0,0,0.55)] transition-opacity hover:opacity-100';
 
 /**
  * Background of the hero: poster image everywhere, a muted looping video where it is
@@ -100,9 +101,9 @@ export function HeroMedia() {
             title={videoPaused ? hero.controls.videoPlay : hero.controls.videoPause}
           >
             {videoPaused ? (
-              <Video aria-hidden className="size-4" strokeWidth={1.75} />
+              <Video aria-hidden className="size-[1.6rem]" strokeWidth={1.6} />
             ) : (
-              <VideoOff aria-hidden className="size-4" strokeWidth={1.75} />
+              <VideoOff aria-hidden className="size-[1.6rem]" strokeWidth={1.6} />
             )}
           </button>
         ) : null}
@@ -115,9 +116,9 @@ export function HeroMedia() {
           onClick={toggleMusic}
         >
           {musicOn ? (
-            <Volume2 aria-hidden className="size-4" strokeWidth={1.75} />
+            <Volume2 aria-hidden className="size-[1.6rem]" strokeWidth={1.6} />
           ) : (
-            <VolumeX aria-hidden className="size-4" strokeWidth={1.75} />
+            <VolumeX aria-hidden className="size-[1.6rem]" strokeWidth={1.6} />
           )}
         </button>
       </div>
