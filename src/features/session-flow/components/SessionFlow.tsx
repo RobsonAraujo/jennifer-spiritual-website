@@ -2,12 +2,21 @@ import { useRef } from 'react';
 import { sessionFlow } from '@/content/en';
 import { gsap, RICH_MOTION, useGSAP, useReveal } from '@/shared/motion';
 import { photos } from '@/content/photos';
+import { cn } from '@/shared/lib/cn';
 import { Eyebrow, Photo } from '@/shared/ui';
+
+/** One photo per step, in the same order as `sessionFlow.steps` (crop tuned per photo). */
+const STEP_PHOTOS = [
+  { photo: photos.sessionSettling, crop: 'object-[50%_68%]' },
+  { photo: photos.sessionSharing, crop: 'object-[50%_40%]' },
+  { photo: photos.sessionNoticing, crop: 'object-center' },
+  { photo: photos.sessionCarrying, crop: 'object-[60%_center]' },
+];
 
 /**
  * "What happens when we meet": on desktop with motion, the section pins and the four
- * steps light up one by one as you scroll. Everywhere else it is a plain, fully
- * visible list.
+ * steps light up one by one as you scroll, each bringing in its own photo. Everywhere
+ * else it is a plain, fully visible list with the first photo.
  */
 export function SessionFlow() {
   const ref = useRef<HTMLElement>(null);
@@ -21,9 +30,11 @@ export function SessionFlow() {
         if (!root) return;
         const steps = gsap.utils.toArray<HTMLElement>('[data-step]', root);
         const progress = root.querySelector<HTMLElement>('[data-progress]');
+        const stepPhotos = gsap.utils.toArray<HTMLElement>('[data-step-photo]', root);
 
         gsap.set(steps.slice(1), { opacity: 0.28 });
         if (progress) gsap.set(progress, { scaleY: 1 / steps.length, transformOrigin: 'top' });
+        gsap.set(stepPhotos.slice(1), { scale: 1.06 });
 
         const tl = gsap.timeline({
           defaults: { ease: 'none', duration: 1 },
@@ -38,6 +49,9 @@ export function SessionFlow() {
 
         steps.slice(1).forEach((step, i) => {
           tl.to(steps[i] ?? step, { opacity: 0.28 }, i).to(step, { opacity: 1 }, i);
+          // the next photo fades in on top of the current one, settling from a slight zoom
+          const photo = stepPhotos[i + 1];
+          if (photo) tl.to(photo, { opacity: 1, scale: 1 }, i);
         });
         if (progress) tl.to(progress, { scaleY: 1, duration: steps.length - 1 }, 0);
       });
@@ -69,9 +83,17 @@ export function SessionFlow() {
           </p>
           <div
             data-reveal="fade"
-            className="mt-10 hidden aspect-[4/3] max-w-xs overflow-hidden rounded-[1.5rem] md:block lg:max-w-sm"
+            className="relative mt-10 hidden aspect-[4/3] max-w-xs overflow-hidden rounded-[1.5rem] md:block lg:max-w-sm"
           >
-            <Photo photo={photos.candle} sizes="24rem" decorative />
+            {STEP_PHOTOS.map(({ photo, crop }, i) => (
+              <div
+                key={photo.path}
+                data-step-photo
+                className={cn('absolute inset-0', i > 0 && 'opacity-0')}
+              >
+                <Photo photo={photo} sizes="24rem" decorative className={crop} />
+              </div>
+            ))}
           </div>
         </div>
 

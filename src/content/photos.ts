@@ -57,12 +57,37 @@ export const photos = {
       url: 'https://unsplash.com/photos/a-living-room-with-two-chairs-and-a-plant-U2H4Br0_NLs',
     },
   },
-  candle: {
-    path: 'photo-1640095889747-2090ee12fa7d',
-    alt: 'A single lit candle on a wooden table in soft window light',
+  // "What happens when we meet": one bright photo per step, crossfading as the steps light up
+  sessionSettling: {
+    path: 'photo-1625698486695-eca3412bb1a9',
+    alt: 'A single white mug on a white table in quiet morning light',
     credit: {
-      name: 'Sixteen Miles Out',
-      url: 'https://unsplash.com/photos/a-lit-candle-sitting-on-top-of-a-wooden-table-oDfeFV-Y2v0',
+      name: 'Brunxs',
+      url: 'https://unsplash.com/photos/white-ceramic-mug-on-white-table-25YXQr5_IdU',
+    },
+  },
+  sessionSharing: {
+    path: 'photo-1680204438561-81754a196285',
+    alt: 'Two women talking warmly at a white table in a bright room, one hand resting on the other',
+    credit: {
+      name: 'Maria Fernanda Pissioli',
+      url: 'https://unsplash.com/photos/two-women-sitting-at-a-table-talking-to-each-other-5qTt2G-JzUw',
+    },
+  },
+  sessionNoticing: {
+    path: 'photo-1573497491208-6b1acb260507',
+    alt: 'Two women at a small table by a bright window, one listening closely while the other speaks',
+    credit: {
+      name: 'Christina @ wocintechchat.com M',
+      url: 'https://unsplash.com/photos/two-women-sitting-beside-table-and-talking-LQ1t-8Ms5PY',
+    },
+  },
+  sessionCarrying: {
+    path: 'photo-1582137490248-c53207ec5602',
+    alt: 'Hands writing in an open blank notebook',
+    credit: {
+      name: 'Kelly Sikkema',
+      url: 'https://unsplash.com/photos/person-writing-on-white-paper-xcvXS6wDCAY',
     },
   },
 } satisfies Record<string, PhotoAsset>;
