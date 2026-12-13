@@ -1,8 +1,10 @@
 import { Mail, MessageCircle, MessageSquareText, type LucideIcon } from 'lucide-react';
+import type { ReactNode } from 'react';
 import { siteConfig } from '@/config/site.config';
 import { contact } from '@/content/en';
 import { contactLinks } from '@/shared/lib/contact';
 import { BranchWatermark } from '@/shared/illustrations';
+import { cn } from '@/shared/lib/cn';
 import { CopyButton, Eyebrow, Heading, Section } from '@/shared/ui';
 import { ContactForm } from './ContactForm';
 
@@ -39,7 +41,52 @@ const channels: Channel[] = [
   },
 ];
 
+/** Lets a long email wrap neatly after the "@" on narrow phones instead of being cut off. */
+function breakable(value: string): ReactNode {
+  const at = value.indexOf('@');
+  if (at < 0) return value;
+  return (
+    <>
+      {value.slice(0, at + 1)}
+      <wbr />
+      {value.slice(at + 1)}
+    </>
+  );
+}
+
 export function Contact() {
+  // While the form is off, the channels move into its white card on the right.
+  const showForm = siteConfig.contactFormEnabled;
+  const channelList = (
+    <ul className={cn(showForm && 'border-line mt-10 border-t')}>
+      {channels.map(({ label, value, href, icon: Icon, copyLabel }) => (
+        <li
+          key={label}
+          data-reveal="fade"
+          className={cn(
+            'border-line flex items-center gap-1 border-b sm:gap-2',
+            !showForm && 'last:border-b-0',
+          )}
+        >
+          <a
+            href={href}
+            {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+            className="group hover:text-blue flex min-h-16 min-w-0 flex-1 items-center gap-3 py-4 transition-colors sm:gap-4"
+          >
+            <Icon aria-hidden className="text-green size-5 shrink-0" strokeWidth={1.5} />
+            <span className="flex min-w-0 flex-col">
+              <span className="text-muted text-xs tracking-[0.14em] uppercase">{label}</span>
+              <span className="text-base [overflow-wrap:anywhere] sm:text-lg">
+                {breakable(value)}
+              </span>
+            </span>
+          </a>
+          <CopyButton value={value} label={copyLabel} copiedLabel={contact.copy.copied} />
+        </li>
+      ))}
+    </ul>
+  );
+
   return (
     <Section
       id="contact"
@@ -56,7 +103,12 @@ export function Contact() {
         </>
       }
     >
-      <div className="grid gap-14 md:grid-cols-[0.9fr_1.1fr] md:gap-20">
+      <div
+        className={cn(
+          'grid gap-14 md:gap-20',
+          showForm ? 'md:grid-cols-[0.9fr_1.1fr]' : 'md:grid-cols-2 md:items-end',
+        )}
+      >
         <div>
           <div data-reveal="fade">
             <Eyebrow>{contact.eyebrow}</Eyebrow>
@@ -70,37 +122,17 @@ export function Contact() {
             {contact.body}
           </p>
 
-          <ul className="border-line mt-10 border-t">
-            {channels.map(({ label, value, href, icon: Icon, copyLabel }) => (
-              <li
-                key={label}
-                data-reveal="fade"
-                className="border-line flex items-center gap-2 border-b"
-              >
-                <a
-                  href={href}
-                  {...(href.startsWith('http')
-                    ? { target: '_blank', rel: 'noopener noreferrer' }
-                    : {})}
-                  className="group hover:text-blue flex min-h-16 min-w-0 flex-1 items-center gap-4 py-4 transition-colors"
-                >
-                  <Icon aria-hidden className="text-green size-5 shrink-0" strokeWidth={1.5} />
-                  <span className="flex min-w-0 flex-col">
-                    <span className="text-muted text-xs tracking-[0.14em] uppercase">{label}</span>
-                    <span className="truncate text-lg">{value}</span>
-                  </span>
-                </a>
-                <CopyButton value={value} label={copyLabel} copiedLabel={contact.copy.copied} />
-              </li>
-            ))}
-          </ul>
+          {showForm ? channelList : null}
         </div>
 
         <div
           data-reveal="fade"
-          className="bg-surface/90 rounded-[2rem] p-6 shadow-[0_30px_80px_-40px_rgba(28,43,58,0.35)] md:p-10"
+          className={cn(
+            'bg-surface/90 min-w-0 rounded-[2rem] shadow-[0_30px_80px_-40px_rgba(28,43,58,0.35)]',
+            showForm ? 'p-6 md:p-10' : 'px-4 py-2 sm:px-6 md:px-10 md:py-4',
+          )}
         >
-          <ContactForm />
+          {showForm ? <ContactForm /> : channelList}
         </div>
       </div>
     </Section>

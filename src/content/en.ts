@@ -165,7 +165,7 @@ export const booking = {
 export const contact = {
   eyebrow: 'Contact',
   heading: { lead: 'Begin with a', accent: 'conversation' } satisfies RichHeading,
-  body: 'Write a few lines, or reach out directly. Sessions are online or in person in Quincy, MA.',
+  body: 'Reach out whichever way feels easiest: a message, a text or an email. Sessions are online or in person in Quincy, MA.',
   channels: {
     whatsapp: 'WhatsApp',
     sms: 'Text message',

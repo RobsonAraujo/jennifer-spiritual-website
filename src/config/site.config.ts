@@ -10,6 +10,11 @@ export interface SiteConfig {
   location: { city: string; region: string; regionLong: string; address: string | null };
   /** Public Calendly event or profile URL, e.g. https://calendly.com/jennifer/free-session */
   calendlyUrl: string | null;
+  /**
+   * The "write to Jennifer" form needs a sending service (e.g. Web3Forms) to work for
+   * everyone; without one it can only open the visitor's email app. Hidden until then.
+   */
+  contactFormEnabled: boolean;
   whatsappMessage: string;
   offerings: {
     freeSession: { length: string | null };
@@ -25,6 +30,7 @@ export const siteConfig: SiteConfig = {
   email: 'jenniferoakessd@gmail.com',
   location: { city: 'Quincy', region: 'MA', regionLong: 'Massachusetts', address: null },
   calendlyUrl: 'https://calendly.com/robsonaracarmo/30min',
+  contactFormEnabled: false,
   whatsappMessage: "Hi Jennifer, I'd like to book a free first session.",
   offerings: {
     freeSession: { length: '1 hour' },
