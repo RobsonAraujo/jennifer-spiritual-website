@@ -30,6 +30,7 @@ export const hero = {
   body: 'Unhurried companionship, one-to-one or in a small group, for noticing how God, the Sacred, or Mystery may be moving in your days. All faiths, no faith, and everything in between are welcome.',
   primaryCta: 'Book a free first session',
   secondaryCta: 'Message on WhatsApp',
+  scrollCue: 'Scroll to read more',
   controls: {
     label: 'Hero video and music',
     musicOn: 'Play calm music',

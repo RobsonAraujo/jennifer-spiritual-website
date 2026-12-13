@@ -1,4 +1,5 @@
 import heroMusic from '@/assets/media/gymnopedie-1.mp3';
+import heroBackdrop from '@/assets/media/hero-tea-blur.jpg';
 import heroPoster from '@/assets/media/hero-tea-poster.jpg';
 import heroVideoMobile from '@/assets/media/hero-tea-mobile.mp4';
 import heroVideo from '@/assets/media/hero-tea.mp4';
@@ -13,6 +14,8 @@ export const media = {
     /** Portrait 540×720 crop (~0.5 MB) for phones */
     srcMobile: heroVideoMobile,
     poster: heroPoster,
+    /** Tiny pre-blurred frame (320×180, ~3 KB) behind the intro band under the video */
+    backdrop: heroBackdrop,
     alt: 'Two women talking over a cup of tea at a small wooden table outdoors, in soft sunlight',
     credit: {
       name: 'Kampus Production',
