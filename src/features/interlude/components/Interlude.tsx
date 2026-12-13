@@ -4,20 +4,15 @@ import { photos } from '@/content/photos';
 import { useReveal, useScrollDepth } from '@/shared/motion';
 import { Photo } from '@/shared/ui';
 
-/** A breathing space between sections: an inset, rounded landscape photo with one line. */
+/** A breathing space between sections: a landscape photo with one line, edge to edge on phones and inset + rounded from md up. */
 export function Interlude() {
   const ref = useRef<HTMLElement>(null);
   useReveal(ref);
   useScrollDepth(ref);
 
   return (
-    <section
-      ref={ref}
-      id="pause"
-      aria-label={interlude.label}
-      className="px-3 py-3 md:px-6 md:py-6"
-    >
-      <div className="relative isolate flex min-h-[70svh] items-center justify-center overflow-hidden rounded-[2rem] px-6 py-24 text-center md:min-h-[85svh] md:rounded-[2.5rem]">
+    <section ref={ref} id="pause" aria-label={interlude.label} className="md:px-6 md:py-6">
+      <div className="relative isolate flex min-h-[70svh] items-center justify-center overflow-hidden px-6 py-24 text-center md:min-h-[85svh] md:rounded-[2.5rem]">
         <div aria-hidden className="absolute inset-0 -z-10 overflow-hidden">
           <Photo photo={photos.mistyTrees} sizes="100vw" decorative depth />
         </div>
