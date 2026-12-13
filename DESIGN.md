@@ -95,10 +95,11 @@ Use só se responder **sim** às três perguntas:
 | 2026-12-13 | Awwwards (indicado) | [Casa Tori Retreat](https://casa-tori.com/) | minimalismo japonês, navegação calma, narrativa imersiva (paleta não confirmada) | layout, ritmo |
 | 2026-12-13 | SiteInspire | [Berry eReader](https://www.siteinspire.com/website/13688-berry-ereader) | fundo verde-sálvia acinzentado com sombra de folhas e serifado leve. O mais próximo da paleta e do clima | paleta, hero |
 | 2026-12-13 | recent.design | [Icebug](https://recent.design/i/xa3v96i-icebug) | azul acinzentado natural (mar e pedras) em fotografia com texto por cima. Vale só como referência de cor | paleta, fotografia |
+| 2026-12-13 | Awwwards (Nominee) | [Emotionaler Hunger](https://emotionalerhunger.de) | tipografia: The Seasons nos títulos + itálico Libre Baskerville colorido + Montserrat no texto; hero com vídeo | tipografia (v1.1), hero (próximo) |
 
 ## 7. Decisões do site v1
 
-- **Tipografia:** Instrument Serif (títulos, com o trecho final em itálico azul) + Geist (texto). As duas são grátis (OFL), servidas pelo próprio site via Fontsource. Escolhidas como alternativa grátis à Victor Serif (paga) da Namaha; a Geist é a mesma.
+- **Tipografia:** títulos em **The Seasons** (paga, Adobe Fonts; escolhida pelo cliente a partir do Emotionaler Hunger). Enquanto não houver licença, entra a grátis **Playfair Display** (OFL) no lugar, e o `--font-display` já tenta `the-seasons` primeiro: para trocar, basta incluir o link do kit do Adobe Fonts no `index.html`. Trecho em itálico dos títulos em **Libre Baskerville Italic** (azul) e texto em **Montserrat**, ambas grátis (OFL), servidas via Fontsource.
 - **Marca:** "Jennifer · Spiritual Guide".
 - **Animações:** texto revelado linha a linha (SplitText com máscara), parallax nas camadas da ilustração do hero, botões redondos magnéticos e a seção "What happens when we meet" fixa na tela com os passos acendendo.
 - **Creme:** clareado depois da v1 (pedido do cliente: o creme #F5F0E6 parecia forte demais). Agora o fundo é um branco quente `#FCFAF6`, com cards brancos `#FFFFFF`.

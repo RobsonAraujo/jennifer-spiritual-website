@@ -60,7 +60,7 @@ export function SessionFlow() {
               {sessionFlow.eyebrow}
             </Eyebrow>
           </div>
-          <h2 id="sessions-title" data-reveal="lines" className="text-bg mt-6 text-5xl md:text-7xl">
+          <h2 id="sessions-title" data-reveal="lines" className="text-bg mt-6 text-5xl md:text-6xl">
             {sessionFlow.heading.lead}{' '}
             <em className="text-blue-soft italic">{sessionFlow.heading.accent}</em>
           </h2>

@@ -50,7 +50,7 @@ export function Hero({ children }: HeroProps) {
           id="hero-title"
           heading={hero.heading}
           accentClassName="text-blue-soft"
-          className="text-bg mt-6 text-[3.25rem] sm:text-7xl lg:text-[6.5rem]"
+          className="text-bg mt-6 text-[2.85rem] sm:text-7xl lg:text-[6.25rem]"
         />
         <p data-reveal="fade" className="text-bg/85 mt-7 max-w-2xl text-lg md:text-xl">
           {hero.body}

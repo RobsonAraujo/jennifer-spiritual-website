@@ -1,6 +1,6 @@
-import '@fontsource-variable/geist';
-import '@fontsource/instrument-serif/400.css';
-import '@fontsource/instrument-serif/400-italic.css';
+import '@fontsource-variable/montserrat/wght.css';
+import '@fontsource-variable/playfair-display/wght.css';
+import '@fontsource/libre-baskerville/latin-400-italic.css';
 import '@/styles/index.css';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';

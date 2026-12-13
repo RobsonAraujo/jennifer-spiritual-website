@@ -16,8 +16,12 @@
   --color-sand: #9a6a2e;
   --color-cream-deep: #f7f2ea;
 
-  --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  /* Headings: "The Seasons" (Adobe Fonts, licensed) wins automatically once its kit is
+     linked in index.html; until then the free Playfair Display stands in. */
+  --font-display: 'the-seasons', 'The Seasons', 'Playfair Display Variable', Georgia, serif;
+  /* Italic accent inside headings, as in the reference */
+  --font-accent: 'Libre Baskerville', Georgia, serif;
+  --font-sans: 'Montserrat Variable', ui-sans-serif, system-ui, sans-serif;
 
   --ease-calm: cubic-bezier(0.165, 0.84, 0.44, 1);
 }
@@ -36,17 +40,26 @@
 
   body {
     @apply bg-bg font-sans text-ink antialiased;
-    font-size: 1.0625rem;
-    line-height: 1.65;
+    font-size: 1rem;
+    line-height: 1.7;
   }
 
   h1,
   h2,
   h3 {
-    @apply font-display font-normal;
-    line-height: 1.05;
-    letter-spacing: -0.01em;
+    @apply font-display;
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
     text-wrap: balance;
+  }
+
+  /* The italic accent switches to Libre Baskerville; scaled to sit on the same x-height */
+  :is(h1, h2, h3, .font-display) em {
+    font-family: var(--font-accent);
+    font-size: 0.86em;
+    font-weight: 400;
+    letter-spacing: -0.02em;
   }
 
   p {
