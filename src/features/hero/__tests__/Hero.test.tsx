@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { hero } from '@/content/en';
 import { mockMatchMedia } from '@/test/matchMedia';
 import { Hero } from '../components/Hero';
-import { HERO_VIDEO_QUERY } from '../components/HeroMedia';
+import { HERO_DESKTOP_QUERY, HERO_VIDEO_QUERY } from '../components/HeroMedia';
 
 describe('Hero', () => {
   beforeEach(() => {
@@ -29,17 +29,21 @@ describe('Hero', () => {
     expect(screen.queryByRole('button', { name: hero.controls.videoPause })).toBeNull();
   });
 
-  it('plays a muted looping video on larger screens, with a pause control', async () => {
-    // every "(feature)" in the query must match
-    mockMatchMedia(
-      Object.fromEntries((HERO_VIDEO_QUERY.match(/\([^)]+\)/g) ?? []).map((q) => [q, true])),
-    );
+  it('plays a muted looping video with a pause control when motion is allowed', async () => {
+    mockMatchMedia({ [HERO_VIDEO_QUERY]: true, [HERO_DESKTOP_QUERY]: true });
     render(<Hero />);
     const video = screen.getByTestId('hero-video') as HTMLVideoElement;
     expect(video.muted).toBe(true);
     expect(video).toHaveAttribute('loop');
+    expect(video.getAttribute('src')).not.toMatch(/mobile/);
     await userEvent.click(screen.getByRole('button', { name: hero.controls.videoPause }));
     expect(screen.getByRole('button', { name: hero.controls.videoPlay })).toBeInTheDocument();
+  });
+
+  it('gives phones the light portrait cut of the video', () => {
+    mockMatchMedia({ [HERO_VIDEO_QUERY]: true, [HERO_DESKTOP_QUERY]: false });
+    render(<Hero />);
+    expect(screen.getByTestId('hero-video').getAttribute('src')).toMatch(/hero-tea-mobile/);
   });
 
   it('never autoplays music: it starts only from the toggle', async () => {

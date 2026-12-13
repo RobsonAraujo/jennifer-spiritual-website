@@ -1,5 +1,6 @@
 import heroMusic from '@/assets/media/gymnopedie-1.mp3';
 import heroPoster from '@/assets/media/hero-tea-poster.jpg';
+import heroVideoMobile from '@/assets/media/hero-tea-mobile.mp4';
 import heroVideo from '@/assets/media/hero-tea.mp4';
 
 /**
@@ -9,6 +10,8 @@ import heroVideo from '@/assets/media/hero-tea.mp4';
 export const media = {
   heroVideo: {
     src: heroVideo,
+    /** Portrait 540×720 crop (~0.5 MB) for phones */
+    srcMobile: heroVideoMobile,
     poster: heroPoster,
     alt: 'Two women talking over a cup of tea at a small wooden table outdoors, in soft sunlight',
     credit: {

@@ -5,8 +5,9 @@ import { media } from '@/content/media';
 import { useMediaQuery } from '@/shared/lib/useMediaQuery';
 import { gsap } from '@/shared/motion';
 
-/** The video only plays on larger screens with motion allowed and no data-saver. */
-export const HERO_VIDEO_QUERY = '(min-width: 768px) and (prefers-reduced-motion: no-preference)';
+/** The video plays when motion is allowed and data-saver is off; phones get a light portrait cut. */
+export const HERO_VIDEO_QUERY = '(prefers-reduced-motion: no-preference)';
+export const HERO_DESKTOP_QUERY = '(min-width: 768px)';
 
 const MUSIC_VOLUME = 0.45;
 
@@ -16,7 +17,7 @@ function prefersSavingData(): boolean {
 }
 
 const controlClass =
-  'glass text-bg inline-flex size-11 cursor-pointer items-center justify-center rounded-full transition-colors hover:bg-bg/20';
+  'bg-ink/40 border-bg/35 text-bg inline-flex size-11 cursor-pointer items-center justify-center rounded-full border backdrop-blur-md transition-colors hover:bg-ink/60';
 
 /**
  * Background of the hero: poster image everywhere, a muted looping video where it is
@@ -24,6 +25,8 @@ const controlClass =
  */
 export function HeroMedia() {
   const wantsVideo = useMediaQuery(HERO_VIDEO_QUERY) && !prefersSavingData();
+  const isDesktop = useMediaQuery(HERO_DESKTOP_QUERY);
+  const videoSrc = isDesktop ? media.heroVideo.src : media.heroVideo.srcMobile;
   const videoRef = useRef<HTMLVideoElement>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
   const [videoPaused, setVideoPaused] = useState(false);
@@ -34,7 +37,7 @@ export function HeroMedia() {
     if (!video) return;
     if (videoPaused) video.pause();
     else void video.play().catch(() => setVideoPaused(true));
-  }, [videoPaused, wantsVideo]);
+  }, [videoPaused, wantsVideo, videoSrc]);
 
   const toggleMusic = () => {
     const audio = audioRef.current;
@@ -65,8 +68,9 @@ export function HeroMedia() {
         />
         {wantsVideo ? (
           <video
+            key={videoSrc}
             ref={videoRef}
-            src={media.heroVideo.src}
+            src={videoSrc}
             poster={media.heroVideo.poster}
             muted
             loop
@@ -74,7 +78,7 @@ export function HeroMedia() {
             autoPlay
             preload="auto"
             data-testid="hero-video"
-            className="absolute inset-0 h-full w-full object-cover object-[28%_35%] md:object-[50%_35%]"
+            className="absolute inset-0 h-full w-full object-cover object-center md:object-[50%_35%]"
           />
         ) : null}
       </div>
