@@ -60,13 +60,17 @@ Antes de definir qualquer coisa em aberto (marca, tipografia, layout, movimento)
 
 | Fonte | Bom para | Como acessar |
 |---|---|---|
-| [Awwwards](https://www.awwwards.com/) | sites premiados, layout, interações | **MCP `awwwards`**, configurado só neste projeto |
+| [Awwwards](https://www.awwwards.com/) | sites premiados, layout, interações | **MCP `awwwards`**, configurado só neste projeto. O índice tem poucos sites de wellness e o filtro de cor costuma voltar vazio: buscar por texto (`wellness`, `meditation`, `retreat`, `health`) e conferir a paleta com `get_site_details` |
 | [GSAP Showcase](https://gsap.com/showcase/) | padrões de animação e scroll | leitura da página (público) |
-| [recent.design](https://recent.design/) (ex-Godly) | inspiração atual de web, motion e branding | leitura da página (público, HTML estático) |
-| [SiteInspire](https://www.siteinspire.com/) | layouts, filtro por estilo e tipo | leitura da página (público) |
-| [CSS Design Awards](https://www.cssdesignawards.com/) | sites premiados, UI e UX | leitura da página (público) |
+| [recent.design](https://recent.design/) (ex-Godly) | inspiração atual de web, motion e branding | **Playwright** com print de `/websites` (a página não tem dados de cor no texto). Usar `waitUntil: "domcontentloaded"`, porque `networkidle` estoura o tempo |
+| [SiteInspire](https://www.siteinspire.com/) | layouts, filtro por estilo e tipo | **Playwright** com print da categoria (ex.: `/websites/category/minimal`). O texto da página não informa cores |
+| [CSS Design Awards](https://www.cssdesignawards.com/) | sites premiados, UI e UX | leitura da página (público). Para avaliar cor, usar print com Playwright |
 | [Details](https://www.details.so/inspo) | detalhes de componentes e microinterações | só a página pública `/inspo`. O MCP exige plano pago, que não temos |
-| [ThreeUI](https://threeui.com/browse?sort=recent) | 3D e WebGL (Three.js) | o site carrega via JavaScript: usar **Playwright** (instalado) para abrir e tirar print. O MCP exige Pro, que não temos |
+| [ThreeUI](https://threeui.com/browse?sort=recent) | 3D e WebGL (Three.js) | o site carrega via JavaScript: usar **Playwright** para abrir e tirar print (testado: os componentes aparecem). O MCP exige Pro, que não temos |
+
+**Regra para cor e clima:** para escolher referência por paleta ou atmosfera, **sempre olhe o print** (Playwright ou a imagem que o MCP retorna). O texto das galerias não traz as cores, e escolher só pelo título dá resultado errado.
+
+**Playwright:** está instalado globalmente (Node v24.4.0, com Chromium baixado). Viewport sugerido: 1440×1800. Scripts e prints de pesquisa vão para uma pasta temporária, fora do repositório.
 
 **Termos de busca sugeridos:** `spiritual`, `wellness`, `meditation`, `retreat`, `coaching`, `therapy`, `personal brand`, `blue green cream`, `sage`.
 
@@ -86,4 +90,8 @@ Use só se responder **sim** às três perguntas:
 
 | Data | Fonte | Link | O que aproveitar | Onde usar |
 |---|---|---|---|---|
-| — | — | — | — | — |
+| 2026-12-13 | Awwwards (Honorable Mention) | [The Way Meditation](https://thewayapp.com) | movimento lento e com significado: traço de pincel que vira trilha no scroll, narração por voz. Verde profundo `#1F4D3A` | movimento, hero |
+| 2026-12-13 | Awwwards (Honorable Mention) | [Namaha Healthcare](https://namaha.healthcare) | fundo creme, serifado com itálico, ilustrações em linha fina como identidade | tipografia, ilustração |
+| 2026-12-13 | Awwwards (indicado) | [Casa Tori Retreat](https://casa-tori.com/) | minimalismo japonês, navegação calma, narrativa imersiva (paleta não confirmada) | layout, ritmo |
+| 2026-12-13 | SiteInspire | [Berry eReader](https://www.siteinspire.com/website/13688-berry-ereader) | fundo verde-sálvia acinzentado com sombra de folhas e serifado leve. O mais próximo da paleta e do clima | paleta, hero |
+| 2026-12-13 | recent.design | [Icebug](https://recent.design/i/xa3v96i-icebug) | azul acinzentado natural (mar e pedras) em fotografia com texto por cima. Vale só como referência de cor | paleta, fotografia |
