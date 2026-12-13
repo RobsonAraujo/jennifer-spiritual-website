@@ -20,12 +20,6 @@ describe('App', () => {
     ]);
   });
 
-  it('puts the quick-access strip right after the hero', () => {
-    const { container } = render(<App />);
-    const hero = container.querySelector('#top');
-    expect(hero?.nextElementSibling?.getAttribute('aria-label')).toBe('Ways to begin');
-  });
-
   it('credits the hero video and the CC BY music in the footer', () => {
     render(<App />);
     const footer = screen.getByRole('contentinfo');

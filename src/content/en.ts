@@ -39,32 +39,6 @@ export const hero = {
   },
 };
 
-export const quickAccess = {
-  label: 'Ways to begin',
-  items: [
-    {
-      key: 'whatsapp',
-      title: 'Message on WhatsApp',
-      body: 'The simplest way to ask a question or find a time together.',
-    },
-    {
-      key: 'sms',
-      title: 'Send a text',
-      body: 'Prefer SMS or iMessage? Text the same number and Jennifer will reply.',
-    },
-    {
-      key: 'free',
-      title: 'Free first session',
-      body: 'A gentle first conversation to meet and sense whether it feels right.',
-    },
-    {
-      key: 'calendar',
-      title: 'See open times',
-      body: 'Choose a time that suits you in the calendar further down this page.',
-    },
-  ],
-} as const;
-
 export const direction = {
   eyebrow: 'What it is',
   heading: { lead: 'A companion for the', accent: 'inner life' } satisfies RichHeading,

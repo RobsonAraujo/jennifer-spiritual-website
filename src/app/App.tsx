@@ -7,7 +7,6 @@ import { Faq } from '@/features/faq';
 import { Hero } from '@/features/hero';
 import { Interlude } from '@/features/interlude';
 import { Offerings } from '@/features/offerings';
-import { QuickAccess } from '@/features/quick-access';
 import { SessionFlow } from '@/features/session-flow';
 import { FloatingWhatsApp } from './layout/FloatingWhatsApp';
 import { Footer } from './layout/Footer';
@@ -25,7 +24,6 @@ export function App() {
       <Header />
       <main id="main">
         <Hero />
-        <QuickAccess />
         <Direction />
         <Offerings />
         <Interlude />
