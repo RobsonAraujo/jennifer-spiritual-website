@@ -1,8 +1,8 @@
 import heroMusic from '@/assets/media/gymnopedie-1.mp3';
-import heroBackdrop from '@/assets/media/hero-tea-blur.jpg';
-import heroPoster from '@/assets/media/hero-tea-poster.jpg';
-import heroVideoMobile from '@/assets/media/hero-tea-mobile.mp4';
-import heroVideo from '@/assets/media/hero-tea.mp4';
+import heroBackdrop from '@/assets/media/hero-table-blur.jpg';
+import heroPoster from '@/assets/media/hero-table-poster.jpg';
+import heroVideoMobile from '@/assets/media/hero-table-mobile.mp4';
+import heroVideo from '@/assets/media/hero-table.mp4';
 
 /**
  * Hero video and music. Video: Pexels License (free, no credit required, credited anyway).
@@ -11,15 +11,15 @@ import heroVideo from '@/assets/media/hero-tea.mp4';
 export const media = {
   heroVideo: {
     src: heroVideo,
-    /** Portrait 540×720 crop (~0.5 MB) for phones */
+    /** Portrait 540×720 crop (~0.15 MB) for phones */
     srcMobile: heroVideoMobile,
     poster: heroPoster,
-    /** Tiny pre-blurred frame (320×180, ~3 KB) behind the intro band under the video */
+    /** Tiny pre-blurred frame (320×180, ~2 KB) behind the intro band under the video */
     backdrop: heroBackdrop,
-    alt: 'Two women talking over a cup of tea at a small wooden table outdoors, in soft sunlight',
+    alt: 'Someone sets a tray with two cups on a small round table between two chairs, ready for a conversation',
     credit: {
-      name: 'Kampus Production',
-      url: 'https://www.pexels.com/video/elderly-women-having-tea-outdoors-6829620/',
+      name: 'Cup of Couple',
+      url: 'https://www.pexels.com/video/a-person-putting-tray-with-cups-on-the-table-6632880/',
     },
   },
   heroMusic: {

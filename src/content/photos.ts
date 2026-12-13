@@ -1,6 +1,8 @@
 /**
  * Free photos from Unsplash (Unsplash License: free for commercial use, credit appreciated).
  * Swap any of them by changing `path` (the "photo-..." part of images.unsplash.com URLs).
+ * No stock faces that could pass for Jennifer: people appear only as hands, from behind or
+ * as a small group. Her real portrait (About) is the only face on the site.
  */
 export interface PhotoAsset {
   path: string;
@@ -34,11 +36,11 @@ export const photos = {
     },
   },
   laptopTea: {
-    path: 'photo-1674049406289-28f07e897fa6',
-    alt: 'A woman at a bright desk with a laptop, holding a cup of tea',
+    path: 'photo-1543652437-15ae836b33e3',
+    alt: 'A laptop and a warm cup on white bedsheets in soft morning light',
     credit: {
-      name: 'Bermix Studio',
-      url: 'https://unsplash.com/photos/a-woman-sitting-at-a-desk-with-a-laptop-and-a-cup-of-coffee-T1JKAour2Lo',
+      name: 'Sincerely Media',
+      url: 'https://unsplash.com/photos/macbook-beside-teacup-with-latte-zw8t5aMmJQQ',
     },
   },
   groupCircle: {
@@ -67,19 +69,19 @@ export const photos = {
     },
   },
   sessionSharing: {
-    path: 'photo-1680204438561-81754a196285',
-    alt: 'Two women talking warmly at a white table in a bright room, one hand resting on the other',
+    path: 'photo-1604881991405-b273c7a4386a',
+    alt: 'Two people talking over coffee at a white table, only their hands and cups in view',
     credit: {
-      name: 'Maria Fernanda Pissioli',
-      url: 'https://unsplash.com/photos/two-women-sitting-at-a-table-talking-to-each-other-5qTt2G-JzUw',
+      name: 'Priscilla Du Preez',
+      url: 'https://unsplash.com/photos/a-couple-of-people-sitting-at-a-table-with-cups-of-coffee-3gAiajAfjXI',
     },
   },
   sessionNoticing: {
-    path: 'photo-1573497491208-6b1acb260507',
-    alt: 'Two women at a small table by a bright window, one listening closely while the other speaks',
+    path: 'photo-1604881991108-a3a35673b7c4',
+    alt: 'At a white table, one person holds a cup while the other listens, hands folded and still',
     credit: {
-      name: 'Christina @ wocintechchat.com M',
-      url: 'https://unsplash.com/photos/two-women-sitting-beside-table-and-talking-LQ1t-8Ms5PY',
+      name: 'Priscilla Du Preez',
+      url: 'https://unsplash.com/photos/person-holding-black-ceramic-mug-gFgKa_ftMOE',
     },
   },
   sessionCarrying: {

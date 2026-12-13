@@ -105,7 +105,7 @@ export function HeroMedia() {
           alt=""
           fetchPriority="high"
           decoding="async"
-          className="absolute inset-0 h-full w-full object-cover object-[28%_35%] md:object-[50%_35%]"
+          className="absolute inset-0 h-full w-full object-cover object-[42%_50%] md:object-center"
         />
         {wantsVideo ? (
           <video
@@ -119,7 +119,7 @@ export function HeroMedia() {
             autoPlay
             preload="auto"
             data-testid="hero-video"
-            className="absolute inset-0 h-full w-full object-cover object-center md:object-[50%_35%]"
+            className="absolute inset-0 h-full w-full object-cover object-center"
           />
         ) : null}
       </div>

@@ -8,8 +8,8 @@ import { Eyebrow, Photo } from '@/shared/ui';
 /** One photo per step, in the same order as `sessionFlow.steps` (crop tuned per photo). */
 const STEP_PHOTOS = [
   { photo: photos.sessionSettling, crop: 'object-[50%_68%]' },
-  { photo: photos.sessionSharing, crop: 'object-[50%_40%]' },
-  { photo: photos.sessionNoticing, crop: 'object-center' },
+  { photo: photos.sessionSharing, crop: 'object-[50%_52%]' },
+  { photo: photos.sessionNoticing, crop: 'object-[50%_32%]' },
   { photo: photos.sessionCarrying, crop: 'object-[60%_center]' },
 ];
 

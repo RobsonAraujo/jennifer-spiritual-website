@@ -51,7 +51,7 @@ describe('Hero', () => {
   it('gives phones the light portrait cut of the video', () => {
     mockMatchMedia({ [HERO_VIDEO_QUERY]: true, [HERO_DESKTOP_QUERY]: false });
     render(<Hero />);
-    expect(screen.getByTestId('hero-video').getAttribute('src')).toMatch(/hero-tea-mobile/);
+    expect(screen.getByTestId('hero-video').getAttribute('src')).toMatch(/hero-table-mobile/);
   });
 
   it('never autoplays music: it starts only from the toggle', async () => {
