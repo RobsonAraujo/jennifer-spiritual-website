@@ -1,19 +1,34 @@
 import { CalendarDays, ExternalLink, MessageCircle } from 'lucide-react';
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { booking } from '@/content/en';
 import { useInView } from '@/shared/lib/useInView';
 import { ButtonLink, TodoMark } from '@/shared/ui';
-import { buildCalendlyEmbedUrl, isValidCalendlyUrl } from '../lib/calendly';
+import { buildCalendlyEmbedUrl, isValidCalendlyUrl, readCalendlyHeight } from '../lib/calendly';
 
 interface CalendlyEmbedProps {
   url: string | null;
   whatsappHref: string;
 }
 
-/** Calendly inline calendar, mounted only when the section gets close (keeps the page light). */
+/**
+ * Calendly inline calendar, mounted only when the section gets close (keeps the page light).
+ * The frame follows the height Calendly reports, so the calendar never scrolls inside itself.
+ */
 export function CalendlyEmbed({ url, whatsappHref }: CalendlyEmbedProps) {
   const ref = useRef<HTMLDivElement>(null);
+  const iframeRef = useRef<HTMLIFrameElement>(null);
   const inView = useInView(ref);
+  const [height, setHeight] = useState<number | null>(null);
+
+  useEffect(() => {
+    const onMessage = (event: MessageEvent) => {
+      if (event.source !== iframeRef.current?.contentWindow) return;
+      const next = readCalendlyHeight(event.origin, event.data);
+      if (next !== null) setHeight(next);
+    };
+    window.addEventListener('message', onMessage);
+    return () => window.removeEventListener('message', onMessage);
+  }, []);
 
   if (!isValidCalendlyUrl(url)) {
     return (
@@ -42,10 +57,13 @@ export function CalendlyEmbed({ url, whatsappHref }: CalendlyEmbedProps) {
     <div>
       <div
         ref={ref}
+        data-testid="calendly-frame"
+        style={height ? { height } : undefined}
         className="bg-surface border-line relative h-[44rem] overflow-hidden rounded-[2rem] border md:h-[46rem]"
       >
         {inView ? (
           <iframe
+            ref={iframeRef}
             title={booking.iframeTitle}
             src={buildCalendlyEmbedUrl(url, embedDomain)}
             className="h-full w-full"

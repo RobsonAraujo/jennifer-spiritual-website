@@ -38,4 +38,37 @@ describe('CalendlyEmbed', () => {
       'https://calendly.com/jennifer/free-session',
     );
   });
+
+  it('grows the frame to the height Calendly reports, so nothing scrolls inside it', () => {
+    let trigger: (entries: Array<{ isIntersecting: boolean }>) => void = () => {};
+    class ControlledObserver {
+      constructor(cb: typeof trigger) {
+        trigger = cb;
+      }
+      observe() {}
+      disconnect() {}
+    }
+    Object.assign(window, { IntersectionObserver: ControlledObserver });
+
+    render(<CalendlyEmbed url="https://calendly.com/jennifer/free-session" whatsappHref={WA} />);
+    act(() => trigger([{ isIntersecting: true }]));
+    const iframe = screen.getByTitle('Booking calendar') as HTMLIFrameElement;
+    const frame = screen.getByTestId('calendly-frame');
+
+    const post = (origin: string, source: MessageEventSource | null) =>
+      act(() => {
+        window.dispatchEvent(
+          new MessageEvent('message', {
+            origin,
+            source,
+            data: { event: 'calendly.page_height', payload: { height: '1100px' } },
+          }),
+        );
+      });
+
+    post('https://calendly.com', null);
+    expect(frame.style.height).toBe('');
+    post('https://calendly.com', iframe.contentWindow);
+    expect(frame.style.height).toBe('1100px');
+  });
 });

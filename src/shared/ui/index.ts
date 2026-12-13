@@ -1,5 +1,6 @@
 export { ArrowButton } from './ArrowButton';
 export { ButtonLink } from './Button';
+export { CopyButton } from './CopyButton';
 export { Eyebrow } from './Eyebrow';
 export { Heading } from './Heading';
 export { Photo } from './Photo';

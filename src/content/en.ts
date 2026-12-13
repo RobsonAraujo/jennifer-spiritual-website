@@ -171,6 +171,11 @@ export const contact = {
     sms: 'Text message',
     email: 'Email',
   },
+  copy: {
+    phone: 'Copy phone number',
+    email: 'Copy email address',
+    copied: 'Copied',
+  },
   form: {
     nameLabel: 'Your name',
     messageLabel: 'What brings you here?',

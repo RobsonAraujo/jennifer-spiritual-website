@@ -3,23 +3,40 @@ import { siteConfig } from '@/config/site.config';
 import { contact } from '@/content/en';
 import { contactLinks } from '@/shared/lib/contact';
 import { BranchWatermark } from '@/shared/illustrations';
-import { Eyebrow, Heading, Section } from '@/shared/ui';
+import { CopyButton, Eyebrow, Heading, Section } from '@/shared/ui';
 import { ContactForm } from './ContactForm';
 
-const channels: Array<{ label: string; value: string; href: string; icon: LucideIcon }> = [
+interface Channel {
+  label: string;
+  value: string;
+  href: string;
+  icon: LucideIcon;
+  copyLabel: string;
+}
+
+/** Each channel opens on click; the copy button is there for when no app handles the link. */
+const channels: Channel[] = [
   {
     label: contact.channels.whatsapp,
     value: siteConfig.phone.display,
     href: contactLinks.whatsapp,
     icon: MessageCircle,
+    copyLabel: contact.copy.phone,
   },
   {
     label: contact.channels.sms,
     value: siteConfig.phone.display,
     href: contactLinks.sms,
     icon: MessageSquareText,
+    copyLabel: contact.copy.phone,
   },
-  { label: contact.channels.email, value: siteConfig.email, href: contactLinks.email, icon: Mail },
+  {
+    label: contact.channels.email,
+    value: siteConfig.email,
+    href: contactLinks.email,
+    icon: Mail,
+    copyLabel: contact.copy.email,
+  },
 ];
 
 export function Contact() {
@@ -54,14 +71,18 @@ export function Contact() {
           </p>
 
           <ul className="border-line mt-10 border-t">
-            {channels.map(({ label, value, href, icon: Icon }) => (
-              <li key={label} data-reveal="fade" className="border-line border-b">
+            {channels.map(({ label, value, href, icon: Icon, copyLabel }) => (
+              <li
+                key={label}
+                data-reveal="fade"
+                className="border-line flex items-center gap-2 border-b"
+              >
                 <a
                   href={href}
                   {...(href.startsWith('http')
                     ? { target: '_blank', rel: 'noopener noreferrer' }
                     : {})}
-                  className="group hover:text-blue flex min-h-16 items-center gap-4 py-4 transition-colors"
+                  className="group hover:text-blue flex min-h-16 min-w-0 flex-1 items-center gap-4 py-4 transition-colors"
                 >
                   <Icon aria-hidden className="text-green size-5 shrink-0" strokeWidth={1.5} />
                   <span className="flex min-w-0 flex-col">
@@ -69,6 +90,7 @@ export function Contact() {
                     <span className="truncate text-lg">{value}</span>
                   </span>
                 </a>
+                <CopyButton value={value} label={copyLabel} copiedLabel={contact.copy.copied} />
               </li>
             ))}
           </ul>

@@ -26,3 +26,28 @@ export function isValidCalendlyUrl(url: string | null | undefined): url is strin
     return false;
   }
 }
+
+/** Below this the message is a loading blip (Calendly sends 2px, 26px…), not the real page. */
+const MIN_REAL_HEIGHT = 300;
+
+function isCalendlyOrigin(origin: string): boolean {
+  try {
+    const host = new URL(origin).hostname;
+    return host === 'calendly.com' || host.endsWith('.calendly.com');
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Calendly's embed posts `{ event: 'calendly.page_height', payload: { height: '832px' } }`
+ * whenever its content changes size. Returns that height in px, or null for anything else,
+ * so the frame can grow to fit instead of scrolling inside.
+ */
+export function readCalendlyHeight(origin: string, data: unknown): number | null {
+  if (!isCalendlyOrigin(origin) || typeof data !== 'object' || data === null) return null;
+  const { event, payload } = data as { event?: unknown; payload?: { height?: unknown } };
+  if (event !== 'calendly.page_height') return null;
+  const height = Number.parseFloat(String(payload?.height ?? ''));
+  return Number.isFinite(height) && height >= MIN_REAL_HEIGHT ? Math.ceil(height) : null;
+}
