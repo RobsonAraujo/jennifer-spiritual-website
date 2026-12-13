@@ -11,7 +11,7 @@ import heroVideo from '@/assets/media/hero-table.mp4';
 export const media = {
   heroVideo: {
     src: heroVideo,
-    /** Portrait 540×720 crop (~0.15 MB) for phones */
+    /** Portrait 540×720 crop (~0.13 MB) for phones */
     srcMobile: heroVideoMobile,
     poster: heroPoster,
     /** Tiny pre-blurred frame (320×180, ~2 KB) behind the intro band under the video */
