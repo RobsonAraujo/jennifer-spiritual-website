@@ -2,11 +2,11 @@
 
 /* Brand tokens — source of truth: DESIGN.md §2 */
 @theme {
-  --color-bg: #f5f0e6;
-  --color-surface: #fbf8f2;
+  --color-bg: #fcfaf6;
+  --color-surface: #ffffff;
   --color-ink: #1c2b3a;
   --color-muted: #4b5968;
-  --color-line: #ddd5c6;
+  --color-line: #e9e3d8;
   --color-blue: #2e5170;
   --color-blue-soft: #c9d7e3;
   --color-blue-deep: #22405a;
@@ -14,7 +14,7 @@
   --color-sage: #8fa894;
   --color-green-soft: #dfe7dc;
   --color-sand: #9a6a2e;
-  --color-cream-deep: #efe5d3;
+  --color-cream-deep: #f7f2ea;
 
   --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
   --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
@@ -105,8 +105,8 @@
 
   /* Frosted panel on top of photos */
   .glass {
-    background: rgb(245 240 230 / 0.12);
-    border: 1px solid rgb(245 240 230 / 0.28);
+    background: rgb(252 250 246 / 0.12);
+    border: 1px solid rgb(252 250 246 / 0.28);
     -webkit-backdrop-filter: blur(14px) saturate(1.1);
     backdrop-filter: blur(14px) saturate(1.1);
   }

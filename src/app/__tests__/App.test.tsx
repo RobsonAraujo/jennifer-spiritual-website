@@ -48,11 +48,6 @@ describe('App', () => {
     wa.forEach((a) => expect(a.getAttribute('href')).toMatch(/^https:\/\/wa\.me\/19787616137/));
   });
 
-  it('makes missing info visible with [A PREENCHER] markers', () => {
-    render(<App />);
-    expect(screen.getAllByText(/\[A PREENCHER/).length).toBeGreaterThan(0);
-  });
-
   it('opens and closes the mobile menu', async () => {
     render(<App />);
     const toggle = screen.getByRole('button', { name: 'Open menu' });

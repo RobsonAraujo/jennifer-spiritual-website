@@ -29,11 +29,11 @@ Azul e verde combinam quando o verde é de tom **sálvia** (suave e acinzentado)
 
 | Token | Claro | Escuro | Uso |
 |---|---|---|---|
-| `--bg` | `#F5F0E6` | `#0F1A24` | fundo |
-| `--surface` | `#FBF8F2` | `#172532` | cards e campos |
+| `--bg` | `#FCFAF6` | `#0F1A24` | fundo |
+| `--surface` | `#FFFFFF` | `#172532` | cards e campos |
 | `--fg` | `#1C2B3A` | `#F1EBDF` | texto |
 | `--muted` | `#4B5968` | `#B4BEC7` | texto secundário |
-| `--line` | `#DDD5C6` | `#2C3D4C` | divisórias |
+| `--line` | `#E9E3D8` | `#2C3D4C` | divisórias |
 | `--blue` | `#2E5170` | `#8DB0CE` | cor principal, botão principal, links |
 | `--blue-soft` | `#C9D7E3` | `#22384B` | fundos e preenchimentos suaves |
 | `--green` | `#4D6B57` | `#9DBBA3` | rótulos e detalhes (texto ok) |
@@ -101,5 +101,6 @@ Use só se responder **sim** às três perguntas:
 - **Tipografia:** Instrument Serif (títulos, com o trecho final em itálico azul) + Geist (texto). As duas são grátis (OFL), servidas pelo próprio site via Fontsource. Escolhidas como alternativa grátis à Victor Serif (paga) da Namaha; a Geist é a mesma.
 - **Marca:** "Jennifer · Spiritual Guide".
 - **Animações:** texto revelado linha a linha (SplitText com máscara), parallax nas camadas da ilustração do hero, botões redondos magnéticos e a seção "What happens when we meet" fixa na tela com os passos acendendo.
-- **Imagens:** fotos grátis do Unsplash (licença Unsplash), todas em `src/content/photos.ts`, com crédito no rodapé: lago ao amanhecer no hero, chá, névoa, vela e cenas das ofertas. Tom calmo, luz natural, Retrato real da Jennifer em `src/assets/photos/jennifer-oakes.jpg` (enviado pelo cliente), recortado no rosto. Nenhuma foto de banco no lugar dela. Fundos: degradês suaves creme → areia (`--cream-deep` #EFE5D3) / sálvia / névoa azul, com marcas d'água em linha (ContourLines, BranchWatermark) que se movem devagar no scroll.
+- **Creme:** clareado depois da v1 (pedido do cliente: o creme #F5F0E6 parecia forte demais). Agora o fundo é um branco quente `#FCFAF6`, com cards brancos `#FFFFFF`.
+- **Imagens:** fotos grátis do Unsplash (licença Unsplash), todas em `src/content/photos.ts`, com crédito no rodapé: lago ao amanhecer no hero, chá, névoa, vela e cenas das ofertas. Tom calmo, luz natural, Retrato real da Jennifer em `src/assets/photos/jennifer-oakes.jpg` (enviado pelo cliente), recortado no rosto. Nenhuma foto de banco no lugar dela. Fundos: degradês suaves quase branco → creme claro (`--cream-deep` #F7F2EA) / sálvia / névoa azul, com marcas d'água em linha (ContourLines, BranchWatermark) que se movem devagar no scroll.
 - **Composição (inspirada na Namaha):** hero com foto de ponta a ponta e cartões de vidro fosco sobre a base; fotos grandes com cantos arredondados; ofertas como cartões com foto em duas colunas desencontradas; uma pausa com foto inteira entre seções.
