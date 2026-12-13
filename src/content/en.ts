@@ -30,6 +30,13 @@ export const hero = {
   body: 'Unhurried companionship, one-to-one or in a small group, for noticing how God, the Sacred, or Mystery may be moving in your days. All faiths, no faith, and everything in between are welcome.',
   primaryCta: 'Book a free first session',
   secondaryCta: 'Message on WhatsApp',
+  controls: {
+    label: 'Hero video and music',
+    musicOn: 'Play calm music',
+    musicOff: 'Pause music',
+    videoPause: 'Pause video',
+    videoPlay: 'Play video',
+  },
 };
 
 export const quickAccess = {
@@ -244,6 +251,10 @@ export const footer = {
   navTitle: 'Explore',
   contactTitle: 'Contact',
   photoCredits: 'Photos from Unsplash by',
+  videoCredit: 'Video by',
+  videoSource: 'on Pexels.',
+  musicCredit: 'Music:',
+  performedBy: 'performed by',
 };
 
 export const floatingWhatsApp = 'Message Jennifer on WhatsApp';

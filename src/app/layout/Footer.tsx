@@ -1,5 +1,6 @@
 import { siteConfig } from '@/config/site.config';
 import { footer, nav } from '@/content/en';
+import { media } from '@/content/media';
 import { photos } from '@/content/photos';
 import { contactLinks } from '@/shared/lib/contact';
 import { FooterIllustration } from '@/shared/illustrations';
@@ -89,6 +90,37 @@ export function Footer() {
                 {i < credits.length - 1 ? ', ' : '.'}
               </span>
             ))}
+          </p>
+          <p className="text-bg/80 mt-2 text-xs leading-relaxed">
+            {footer.videoCredit}{' '}
+            <a
+              href={media.heroVideo.credit.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-bg decoration-bg/30 underline underline-offset-2"
+            >
+              {media.heroVideo.credit.name}
+            </a>{' '}
+            {footer.videoSource} {footer.musicCredit}{' '}
+            <a
+              href={media.heroMusic.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-bg decoration-bg/30 underline underline-offset-2"
+            >
+              “{media.heroMusic.title}” ({media.heroMusic.composer}), {footer.performedBy}{' '}
+              {media.heroMusic.performer}
+            </a>
+            ,{' '}
+            <a
+              href={media.heroMusic.licenseUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-bg decoration-bg/30 underline underline-offset-2"
+            >
+              {media.heroMusic.license}
+            </a>
+            .
           </p>
           <p className="text-bg/80 mt-4">
             © {year} {siteConfig.brand.name} · {siteConfig.brand.tagline}

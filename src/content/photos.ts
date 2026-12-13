@@ -9,14 +9,6 @@ export interface PhotoAsset {
 }
 
 export const photos = {
-  heroLake: {
-    path: 'photo-1571564756948-51c10b7f058e',
-    alt: 'A still lake at dawn under a pale blue sky, trees reflected in the water',
-    credit: {
-      name: 'Eugene Lagunov',
-      url: 'https://unsplash.com/photos/body-of-water-dD7wg5G28hY',
-    },
-  },
   teaHands: {
     path: 'photo-1621850204256-a84f9acbc5e9',
     alt: 'Hands holding a warm cup of tea against a soft grey sweater',

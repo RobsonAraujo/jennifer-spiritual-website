@@ -24,9 +24,8 @@ export function App() {
       </a>
       <Header />
       <main id="main">
-        <Hero>
-          <QuickAccess />
-        </Hero>
+        <Hero />
+        <QuickAccess />
         <Direction />
         <Offerings />
         <Interlude />

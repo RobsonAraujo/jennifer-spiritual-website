@@ -20,10 +20,17 @@ describe('App', () => {
     ]);
   });
 
-  it('places the quick-access panels inside the hero', () => {
+  it('puts the quick-access strip right after the hero', () => {
     const { container } = render(<App />);
     const hero = container.querySelector('#top');
-    expect(hero?.querySelector('section[aria-label="Ways to begin"]')).not.toBeNull();
+    expect(hero?.nextElementSibling?.getAttribute('aria-label')).toBe('Ways to begin');
+  });
+
+  it('credits the hero video and the CC BY music in the footer', () => {
+    render(<App />);
+    const footer = screen.getByRole('contentinfo');
+    expect(footer.querySelector('a[href*="pexels.com/video/"]')).not.toBeNull();
+    expect(footer.querySelector('a[href*="creativecommons.org/licenses/by/3.0"]')).not.toBeNull();
   });
 
   it('credits every photographer in the footer', () => {

@@ -1,6 +1,8 @@
 import { CalendarDays, MessageCircle, MessageSquareText, Sun, type LucideIcon } from 'lucide-react';
+import { useRef } from 'react';
 import { quickAccess } from '@/content/en';
 import { contactLinks } from '@/shared/lib/contact';
+import { useReveal } from '@/shared/motion';
 import { ArrowButton } from '@/shared/ui';
 
 type Key = (typeof quickAccess.items)[number]['key'];
@@ -12,13 +14,17 @@ const targets: Record<Key, { href: string; icon: LucideIcon }> = {
   calendar: { href: '#book', icon: CalendarDays },
 };
 
-/**
- * Four direct ways to start, as frosted panels resting on the bottom of the hero photo
- * (the reference overlaps its hero the same way). Reveals come from the hero's scope.
- */
+/** Four direct ways to start, right under the hero video. */
 export function QuickAccess() {
+  const ref = useRef<HTMLElement>(null);
+  useReveal(ref);
+
   return (
-    <section aria-label={quickAccess.label}>
+    <section
+      ref={ref}
+      aria-label={quickAccess.label}
+      className="mx-auto w-full max-w-6xl px-5 pt-10 pb-6 md:px-10 md:pt-14"
+    >
       <ul className="grid grid-cols-2 gap-2 md:grid-cols-4 md:gap-3">
         {quickAccess.items.map((item) => {
           const { href, icon: Icon } = targets[item.key];
@@ -26,14 +32,14 @@ export function QuickAccess() {
             <li
               key={item.key}
               data-reveal="fade"
-              className="glass text-bg flex flex-col justify-between gap-4 rounded-2xl p-4 md:gap-8 md:rounded-3xl md:p-6"
+              className="bg-surface border-line flex flex-col justify-between gap-4 rounded-2xl border p-4 md:gap-8 md:rounded-3xl md:p-6"
             >
               <div className="flex items-start justify-between gap-3">
-                <Icon aria-hidden className="text-green-soft size-5 shrink-0" strokeWidth={1.5} />
+                <Icon aria-hidden className="text-green size-5 shrink-0" strokeWidth={1.5} />
                 <ArrowButton
                   href={href}
                   label={item.title}
-                  tone="light"
+                  tone="blue"
                   className="size-11 md:size-12"
                 />
               </div>
@@ -41,7 +47,7 @@ export function QuickAccess() {
                 <h3 className="font-sans text-base font-medium tracking-normal md:text-lg">
                   {item.title}
                 </h3>
-                <p className="text-bg/80 mt-1.5 hidden text-[0.95rem] leading-relaxed md:block">
+                <p className="text-muted mt-1.5 hidden text-[0.95rem] leading-relaxed md:block">
                   {item.body}
                 </p>
               </div>
