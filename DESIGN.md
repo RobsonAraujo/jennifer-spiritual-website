@@ -2,7 +2,7 @@
 
 Guia de design do site de direção espiritual da Jennifer. Vale para qualquer pessoa ou agente que for desenhar, animar ou revisar o site.
 
-[index.html](index.html) e [spiritual.pdf](spiritual.pdf) são **só referência de conteúdo**: servem para entender do que se trata o serviço. **Não definem marca, nome, layout nem visual.** Há liberdade criativa total para tudo que não estiver fixado aqui.
+[docs/reference/index.html](docs/reference/index.html) e [docs/reference/spiritual.pdf](docs/reference/spiritual.pdf) são **só referência de conteúdo**: servem para entender do que se trata o serviço. **Não definem marca, nome, layout nem visual.** Há liberdade criativa total para tudo que não estiver fixado aqui.
 
 ---
 
@@ -91,7 +91,15 @@ Use só se responder **sim** às três perguntas:
 | Data | Fonte | Link | O que aproveitar | Onde usar |
 |---|---|---|---|---|
 | 2026-12-13 | Awwwards (Honorable Mention) | [The Way Meditation](https://thewayapp.com) | movimento lento e com significado: traço de pincel que vira trilha no scroll, narração por voz. Verde profundo `#1F4D3A` | movimento, hero |
-| 2026-12-13 | Awwwards (Honorable Mention) | [Namaha Healthcare](https://namaha.healthcare) | fundo creme, serifado com itálico, ilustrações em linha fina como identidade | tipografia, ilustração |
+| 2026-12-13 | Awwwards (Honorable Mention) | [Namaha Healthcare](https://namaha.healthcare) | **referência principal do site v1.** Fundo creme, serifado fino com trechos em itálico, ilustrações em linha fina, listas em linhas com botão redondo de seta, rodapé colorido com ilustração. GSAP + ScrollTrigger (`power4`, ~0,85 s, 1 seção fixa) | estrutura, tipografia, ilustração, movimento |
 | 2026-12-13 | Awwwards (indicado) | [Casa Tori Retreat](https://casa-tori.com/) | minimalismo japonês, navegação calma, narrativa imersiva (paleta não confirmada) | layout, ritmo |
 | 2026-12-13 | SiteInspire | [Berry eReader](https://www.siteinspire.com/website/13688-berry-ereader) | fundo verde-sálvia acinzentado com sombra de folhas e serifado leve. O mais próximo da paleta e do clima | paleta, hero |
 | 2026-12-13 | recent.design | [Icebug](https://recent.design/i/xa3v96i-icebug) | azul acinzentado natural (mar e pedras) em fotografia com texto por cima. Vale só como referência de cor | paleta, fotografia |
+
+## 7. Decisões do site v1
+
+- **Tipografia:** Instrument Serif (títulos, com o trecho final em itálico azul) + Geist (texto). As duas são grátis (OFL), servidas pelo próprio site via Fontsource. Escolhidas como alternativa grátis à Victor Serif (paga) da Namaha; a Geist é a mesma.
+- **Marca:** "Jennifer · Spiritual Guide".
+- **Animações:** texto revelado linha a linha (SplitText com máscara), parallax nas camadas da ilustração do hero, botões redondos magnéticos e a seção "What happens when we meet" fixa na tela com os passos acendendo.
+- **Imagens:** fotos grátis do Unsplash (licença Unsplash), todas em `src/content/photos.ts`, com crédito no rodapé: lago ao amanhecer no hero, chá, névoa, vela e cenas das ofertas. Tom calmo, luz natural, Retrato real da Jennifer em `src/assets/photos/jennifer-oakes.jpg` (enviado pelo cliente), recortado no rosto. Nenhuma foto de banco no lugar dela. Fundos: degradês suaves creme → areia (`--cream-deep` #EFE5D3) / sálvia / névoa azul, com marcas d'água em linha (ContourLines, BranchWatermark) que se movem devagar no scroll.
+- **Composição (inspirada na Namaha):** hero com foto de ponta a ponta e cartões de vidro fosco sobre a base; fotos grandes com cantos arredondados; ofertas como cartões com foto em duas colunas desencontradas; uma pausa com foto inteira entre seções.
