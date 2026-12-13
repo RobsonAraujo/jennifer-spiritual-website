@@ -40,19 +40,6 @@ export const hero = {
     videoPause: 'Pause video',
     videoPlay: 'Play video',
   },
-  /** Hidden video comparison, shown only with ?videos in the address (to show the client) */
-  videoPicker: {
-    next: 'Next video',
-    options: {
-      outdoorTea: 'Tea outdoors (on the site)',
-      trayTwoChairs: 'Tray with two cups',
-      handOnCup: 'Hand on a cup',
-      teaSetFromAbove: 'Tea set from above',
-      teapotTwoPeople: 'Teapot between two people',
-      sofaConversation: 'Conversation on a sofa',
-      pouringTea: 'Pouring tea',
-    },
-  },
 };
 
 export const direction = {
