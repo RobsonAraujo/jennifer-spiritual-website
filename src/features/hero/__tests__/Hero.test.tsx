@@ -10,6 +10,7 @@ import {
   MUSIC_HINT_DELAY,
   MUSIC_HINT_DURATION,
 } from '../components/HeroMedia';
+import { VIDEO_OPTIONS } from '../lib/videoOptions';
 
 describe('Hero', () => {
   beforeEach(() => {
@@ -51,7 +52,29 @@ describe('Hero', () => {
   it('gives phones the light portrait cut of the video', () => {
     mockMatchMedia({ [HERO_VIDEO_QUERY]: true, [HERO_DESKTOP_QUERY]: false });
     render(<Hero />);
-    expect(screen.getByTestId('hero-video').getAttribute('src')).toMatch(/hero-table-mobile/);
+    expect(screen.getByTestId('hero-video').getAttribute('src')).toMatch(/hero-outdoor-tea-mobile/);
+  });
+
+  it('keeps the video comparison hidden on the normal address', () => {
+    mockMatchMedia({ [HERO_VIDEO_QUERY]: true, [HERO_DESKTOP_QUERY]: true });
+    render(<Hero />);
+    expect(screen.queryByTestId('video-picker')).toBeNull();
+  });
+
+  it('cycles through the compared videos with ?videos in the address', async () => {
+    mockMatchMedia({ [HERO_VIDEO_QUERY]: true, [HERO_DESKTOP_QUERY]: true });
+    window.history.replaceState(null, '', '/?videos');
+    try {
+      render(<Hero />);
+      const picker = screen.getByTestId('video-picker');
+      expect(picker).toHaveTextContent(`1/${VIDEO_OPTIONS.length}`);
+      expect(screen.getByTestId('hero-video').getAttribute('src')).toBe(VIDEO_OPTIONS[0].src);
+      await userEvent.click(picker);
+      expect(picker).toHaveTextContent(`2/${VIDEO_OPTIONS.length}`);
+      expect(screen.getByTestId('hero-video').getAttribute('src')).toBe(VIDEO_OPTIONS[1].src);
+    } finally {
+      window.history.replaceState(null, '', '/');
+    }
   });
 
   it('never autoplays music: it starts only from the toggle', async () => {

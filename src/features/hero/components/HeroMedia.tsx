@@ -4,6 +4,7 @@ import { hero } from '@/content/en';
 import { media } from '@/content/media';
 import { useMediaQuery } from '@/shared/lib/useMediaQuery';
 import { gsap, useGSAP, useReducedMotion } from '@/shared/motion';
+import { VIDEO_OPTIONS, videoPickerRequested } from '../lib/videoOptions';
 
 /** The video plays when motion is allowed and data-saver is off; phones get a light portrait cut. */
 export const HERO_VIDEO_QUERY = '(prefers-reduced-motion: no-preference)';
@@ -32,7 +33,14 @@ const controlClass =
 export function HeroMedia() {
   const wantsVideo = useMediaQuery(HERO_VIDEO_QUERY) && !prefersSavingData();
   const isDesktop = useMediaQuery(HERO_DESKTOP_QUERY);
-  const videoSrc = isDesktop ? media.heroVideo.src : media.heroVideo.srcMobile;
+  const showPicker = isDesktop && wantsVideo && videoPickerRequested();
+  const [optionIndex, setOptionIndex] = useState(0);
+  const option = VIDEO_OPTIONS[optionIndex] ?? VIDEO_OPTIONS[0];
+  const videoSrc = isDesktop
+    ? showPicker
+      ? option.src
+      : media.heroVideo.src
+    : media.heroVideo.srcMobile;
   const videoRef = useRef<HTMLVideoElement>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
   const [videoPaused, setVideoPaused] = useState(false);
@@ -124,6 +132,18 @@ export function HeroMedia() {
         ) : null}
       </div>
       <span className="sr-only">{media.heroVideo.alt}</span>
+
+      {showPicker ? (
+        <button
+          type="button"
+          data-testid="video-picker"
+          onClick={() => setOptionIndex((i) => (i + 1) % VIDEO_OPTIONS.length)}
+          className="bg-ink/70 hover:bg-ink/85 absolute bottom-6 left-6 z-10 cursor-pointer rounded-full px-5 py-2.5 text-sm font-medium text-white backdrop-blur-sm"
+        >
+          {optionIndex + 1}/{VIDEO_OPTIONS.length} · {hero.videoPicker.options[option.key]} ·{' '}
+          {hero.videoPicker.next} →
+        </button>
+      ) : null}
 
       <audio ref={audioRef} src={media.heroMusic.src} loop preload="none" />
 
