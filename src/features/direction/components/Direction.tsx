@@ -71,7 +71,7 @@ export function Direction() {
             ))}
           </ul>
 
-          <div data-reveal="fade" className="bg-green-soft/85 mt-10 rounded-3xl p-7 md:p-9">
+          <div data-reveal="fade" className="bg-mist mt-10 rounded-3xl p-7 md:p-9">
             <h3 className="text-2xl">{direction.therapyTitle}</h3>
             <p className="text-ink/80 mt-3">{direction.therapy}</p>
           </div>

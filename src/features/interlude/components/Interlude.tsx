@@ -16,16 +16,16 @@ export function Interlude() {
         <div aria-hidden className="absolute inset-0 -z-10 overflow-hidden">
           <Photo photo={photos.mistyTrees} sizes="100vw" decorative depth />
         </div>
-        <div aria-hidden className="bg-ink/40 absolute inset-0 -z-10" />
+        <div aria-hidden className="bg-bg/70 absolute inset-0 -z-10" />
         <div className="max-w-4xl">
           <p
             data-reveal="lines"
-            className="font-display text-bg text-5xl leading-[1.05] md:text-8xl"
+            className="font-display text-ink text-5xl leading-[1.05] md:text-8xl"
           >
             {interlude.heading.lead}{' '}
-            <em className="text-blue-soft italic md:block">{interlude.heading.accent}</em>
+            <em className="text-muted italic md:block">{interlude.heading.accent}</em>
           </p>
-          <p data-reveal="fade" className="text-bg/85 mt-6 text-lg">
+          <p data-reveal="fade" className="text-ink/85 mt-6 text-lg">
             {interlude.body}
           </p>
         </div>

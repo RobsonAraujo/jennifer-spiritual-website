@@ -73,7 +73,7 @@ export function Contact() {
             {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
             className="group hover:text-blue flex min-h-16 min-w-0 flex-1 items-center gap-3 py-4 transition-colors sm:gap-4"
           >
-            <Icon aria-hidden className="text-green size-5 shrink-0" strokeWidth={1.5} />
+            <Icon aria-hidden className="text-blue size-5 shrink-0" strokeWidth={1.5} />
             <span className="flex min-w-0 flex-col">
               <span className="text-muted text-xs tracking-[0.14em] uppercase">{label}</span>
               <span className="text-base [overflow-wrap:anywhere] sm:text-lg">

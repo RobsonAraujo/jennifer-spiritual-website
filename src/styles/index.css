@@ -7,14 +7,15 @@
   --color-ink: #1c2b3a;
   --color-muted: #4b5968;
   --color-line: #e9e3d8;
-  --color-blue: #2e5170;
+  /* One calm family (60-30-10): cream base, pale blue mist for support, dusty blue accent.
+     Green stays as a whisper in line art, nudged toward blue so the two never clash. */
+  --color-blue: #3a5d7c;
   --color-blue-soft: #c9d7e3;
-  --color-blue-deep: #22405a;
-  --color-green: #4d6b57;
-  --color-sage: #8fa894;
-  --color-green-soft: #dfe7dc;
-  /* Warm cream accent for text on the dark intro band */
-  --color-linen: #e6dcc6;
+  --color-blue-deep: #2e4c67;
+  --color-mist: #edf2f5;
+  --color-green: #4f6b66;
+  --color-sage: #a7b8b2;
+  --color-green-soft: #e6edea;
   --color-sand: #9a6a2e;
   --color-cream-deep: #f7f2ea;
 
@@ -102,15 +103,15 @@
     -webkit-box-decoration-break: clone;
   }
 
-  /* Soft vertical washes between bands (warm cream ↔ sage ↔ blue mist) */
+  /* Soft vertical washes between bands (warm cream ↔ blue mist) */
   .wash-warm {
     background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-cream-deep) 100%);
   }
   .wash-warm-up {
     background: linear-gradient(180deg, var(--color-cream-deep) 0%, var(--color-bg) 100%);
   }
-  .wash-sage {
-    background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-green-soft) 100%);
+  .wash-mist-up {
+    background: linear-gradient(180deg, var(--color-mist) 0%, var(--color-bg) 100%);
   }
   .wash-mist {
     background:

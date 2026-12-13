@@ -1,7 +1,7 @@
 import type { AnchorHTMLAttributes, ReactNode } from 'react';
 import { cn } from '@/shared/lib/cn';
 
-type Variant = 'primary' | 'ghost' | 'light' | 'ghostLight';
+type Variant = 'primary' | 'ghost';
 
 interface ButtonLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
   variant?: Variant;
@@ -11,9 +11,6 @@ interface ButtonLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
 const variants: Record<Variant, string> = {
   primary: 'bg-blue text-bg hover:bg-blue-deep',
   ghost: 'border border-ink/25 text-ink hover:border-blue hover:text-blue',
-  light: 'bg-bg text-blue hover:bg-surface',
-  /** Outline button for dark backgrounds */
-  ghostLight: 'border border-bg/45 text-bg hover:border-bg hover:bg-bg/10',
 };
 
 /** Pill-shaped link styled as a button (all CTAs on this site navigate somewhere). */

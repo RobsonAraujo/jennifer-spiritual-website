@@ -9,28 +9,28 @@ export function Footer() {
 
   return (
     <footer className="px-3 pb-3 md:px-5 md:pb-5">
-      <div className="bg-blue text-bg relative overflow-hidden rounded-[2rem] px-6 pt-14 pb-10 md:px-14 md:pt-20">
-        <FooterIllustration className="text-blue-soft pointer-events-none absolute -right-10 bottom-0 w-[34rem] max-w-[90%] opacity-50 md:right-6 md:opacity-80" />
+      <div className="bg-mist text-ink relative overflow-hidden rounded-[2rem] px-6 pt-14 pb-10 md:px-14 md:pt-20">
+        <FooterIllustration className="text-blue/25 pointer-events-none absolute -right-10 bottom-0 w-[34rem] max-w-[90%] opacity-50 md:right-6 md:opacity-80" />
 
         <div className="relative grid gap-12 md:grid-cols-[1.2fr_0.8fr_1fr]">
           <div>
             <p className="font-display text-5xl leading-none md:text-6xl">
               {siteConfig.brand.name}
             </p>
-            <p className="text-green-soft mt-2 text-xs font-medium tracking-[0.2em] uppercase">
+            <p className="text-muted mt-2 text-xs font-medium tracking-[0.2em] uppercase">
               {siteConfig.brand.tagline}
             </p>
-            <p className="text-bg/80 mt-6 max-w-xs">{footer.tagline}</p>
+            <p className="text-ink/80 mt-6 max-w-xs">{footer.tagline}</p>
           </div>
 
           <nav aria-label="Footer">
-            <p className="text-green-soft text-xs tracking-[0.18em] uppercase">{footer.navTitle}</p>
+            <p className="text-muted text-xs tracking-[0.18em] uppercase">{footer.navTitle}</p>
             <ul className="mt-4 space-y-1">
               {nav.map((item) => (
                 <li key={item.id}>
                   <a
                     href={`#${item.id}`}
-                    className="hover:text-blue-soft inline-flex min-h-10 items-center transition-colors"
+                    className="hover:text-blue inline-flex min-h-10 items-center transition-colors"
                   >
                     {item.label}
                   </a>
@@ -40,16 +40,14 @@ export function Footer() {
           </nav>
 
           <div>
-            <p className="text-green-soft text-xs tracking-[0.18em] uppercase">
-              {footer.contactTitle}
-            </p>
+            <p className="text-muted text-xs tracking-[0.18em] uppercase">{footer.contactTitle}</p>
             <ul className="mt-4 space-y-1">
               <li>
                 <a
                   href={contactLinks.whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-blue-soft inline-flex min-h-10 items-center transition-colors"
+                  className="hover:text-blue inline-flex min-h-10 items-center transition-colors"
                 >
                   WhatsApp · {siteConfig.phone.display}
                 </a>
@@ -57,29 +55,29 @@ export function Footer() {
               <li>
                 <a
                   href={contactLinks.email}
-                  className="hover:text-blue-soft inline-flex min-h-10 items-center break-all transition-colors"
+                  className="hover:text-blue inline-flex min-h-10 items-center break-all transition-colors"
                 >
                   {siteConfig.email}
                 </a>
               </li>
-              <li className="text-bg/80 min-h-10 py-2">
+              <li className="text-ink/80 min-h-10 py-2">
                 {siteConfig.location.city}, {siteConfig.location.regionLong}
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="border-bg/20 relative mt-16 border-t pt-6 text-sm md:mt-24">
-          <p className="text-bg/80 max-w-2xl">{footer.crisis}</p>
+        <div className="border-ink/10 relative mt-16 border-t pt-6 text-sm md:mt-24">
+          <p className="text-ink/80 max-w-2xl">{footer.crisis}</p>
           {/* Only the music needs a credit (CC BY 3.0). Unsplash and Pexels don't require one;
               their credits stay on record in content/photos.ts and content/media.ts. */}
-          <p className="text-bg/70 mt-4 text-xs leading-relaxed">
+          <p className="text-muted mt-4 text-xs leading-relaxed">
             {footer.musicCredit}{' '}
             <a
               href={media.heroMusic.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-bg decoration-bg/30 underline underline-offset-2"
+              className="hover:text-blue decoration-ink/30 underline underline-offset-2"
             >
               “{media.heroMusic.title}” ({media.heroMusic.composer}), {footer.performedBy}{' '}
               {media.heroMusic.performer}
@@ -89,13 +87,13 @@ export function Footer() {
               href={media.heroMusic.licenseUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-bg decoration-bg/30 underline underline-offset-2"
+              className="hover:text-blue decoration-ink/30 underline underline-offset-2"
             >
               {media.heroMusic.license}
             </a>
             .
           </p>
-          <p className="text-bg/80 mt-4">
+          <p className="text-ink/80 mt-4">
             © {year} {siteConfig.brand.name} · {siteConfig.brand.tagline}
           </p>
         </div>

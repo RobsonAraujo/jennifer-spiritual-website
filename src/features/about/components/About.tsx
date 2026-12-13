@@ -12,7 +12,7 @@ export function About() {
       labelledBy="about-title"
       decor={
         <>
-          <div className="wash-sage absolute inset-0" />
+          <div className="wash-mist-up absolute inset-0" />
           <div
             data-drift="70"
             className="text-sage absolute -right-56 bottom-0 hidden w-[30rem] opacity-25 md:block"
@@ -61,7 +61,7 @@ export function About() {
           <ul className="mt-4">
             {about.practice.map((item) => (
               <li key={item} data-reveal="fade" className="border-line flex gap-4 border-b py-4">
-                <Check aria-hidden className="text-green mt-1 size-4 shrink-0" strokeWidth={1.75} />
+                <Check aria-hidden className="text-blue mt-1 size-4 shrink-0" strokeWidth={1.75} />
                 <span>{item}</span>
               </li>
             ))}

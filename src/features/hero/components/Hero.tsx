@@ -30,8 +30,8 @@ export function Hero() {
         </a>
       </div>
 
-      {/* Intro band: the video "melts" into frosted glass (blurred frame + dark veil) */}
-      <div id="intro" className="text-bg relative isolate overflow-hidden bg-[#1d2a26]">
+      {/* Intro band: the video "melts" into light frosted glass (blurred frame + cream veil) */}
+      <div id="intro" className="bg-bg relative isolate overflow-hidden">
         <img
           src={media.heroVideo.backdrop}
           alt=""
@@ -41,13 +41,13 @@ export function Hero() {
         />
         <div
           aria-hidden
-          className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(16_24_22/0.64)_0%,rgb(16_24_22/0.8)_100%)]"
+          className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(252_250_246/0.84)_0%,rgb(252_250_246/0.94)_100%)]"
         />
         <div className="mx-auto grid w-full max-w-6xl gap-8 px-5 py-16 md:grid-cols-2 md:items-end md:gap-14 md:px-10 md:py-24">
           <div>
             <p
               data-reveal="fade"
-              className="text-linen text-xs font-medium tracking-[0.2em] uppercase"
+              className="text-muted text-xs font-medium tracking-[0.2em] uppercase"
             >
               {hero.eyebrow}
             </p>
@@ -55,18 +55,17 @@ export function Hero() {
               as="h1"
               id="hero-title"
               heading={hero.heading}
-              accentClassName="text-linen"
-              className="text-bg mt-5 text-[2.75rem] md:text-7xl"
+              className="mt-5 text-[2.75rem] md:text-7xl"
             />
           </div>
           <div>
-            <p data-reveal="fade" className="text-bg/80 text-lg">
+            <p data-reveal="fade" className="text-muted text-lg">
               {hero.body}
             </p>
             <div data-reveal="fade" className="mt-8 flex flex-wrap gap-3 lg:flex-nowrap">
               <ButtonLink
                 href="#book"
-                variant="light"
+                variant="primary"
                 className="whitespace-nowrap lg:px-5 lg:text-sm"
                 icon={<ArrowDown aria-hidden className="size-4" strokeWidth={1.75} />}
               >
@@ -74,7 +73,7 @@ export function Hero() {
               </ButtonLink>
               <ButtonLink
                 href={contactLinks.whatsapp}
-                variant="ghostLight"
+                variant="ghost"
                 className="whitespace-nowrap lg:px-5 lg:text-sm"
                 icon={<MessageCircle aria-hidden className="size-4" strokeWidth={1.75} />}
               >

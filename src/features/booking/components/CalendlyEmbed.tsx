@@ -36,7 +36,7 @@ export function CalendlyEmbed({ url, whatsappHref }: CalendlyEmbedProps) {
         data-testid="calendly-placeholder"
         className="border-sand/60 bg-surface flex flex-col items-start gap-6 rounded-[2rem] border-2 border-dashed p-8 md:p-12"
       >
-        <CalendarDays aria-hidden className="text-green size-8" strokeWidth={1.5} />
+        <CalendarDays aria-hidden className="text-blue size-8" strokeWidth={1.5} />
         <p className="text-lg">
           <TodoMark what={booking.calendlyTodo} />
         </p>

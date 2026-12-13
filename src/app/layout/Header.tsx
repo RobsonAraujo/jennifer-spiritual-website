@@ -57,7 +57,7 @@ export function Header() {
           <span className="font-display text-blue text-[1.7rem] leading-none md:text-[1.9rem]">
             {siteConfig.brand.name}
           </span>
-          <span className="text-green mt-1 text-[0.68rem] font-medium tracking-[0.28em] whitespace-nowrap uppercase">
+          <span className="text-muted mt-1 text-[0.68rem] font-medium tracking-[0.28em] whitespace-nowrap uppercase">
             {siteConfig.brand.tagline}
           </span>
         </a>
