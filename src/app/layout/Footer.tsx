@@ -1,12 +1,8 @@
 import { siteConfig } from '@/config/site.config';
 import { footer, nav } from '@/content/en';
 import { media } from '@/content/media';
-import { photos } from '@/content/photos';
 import { contactLinks } from '@/shared/lib/contact';
 import { FooterIllustration } from '@/shared/illustrations';
-
-/** One credit per photographer, in page order. */
-const credits = [...new Map(Object.values(photos).map((p) => [p.credit.name, p.credit])).values()];
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -75,33 +71,10 @@ export function Footer() {
 
         <div className="border-bg/20 relative mt-16 border-t pt-6 text-sm md:mt-24">
           <p className="text-bg/80 max-w-2xl">{footer.crisis}</p>
-          <p className="text-bg/80 mt-4 text-xs leading-relaxed">
-            {footer.photoCredits}{' '}
-            {credits.map((c, i) => (
-              <span key={c.name}>
-                <a
-                  href={c.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-bg underline decoration-bg/30 underline-offset-2"
-                >
-                  {c.name}
-                </a>
-                {i < credits.length - 1 ? ', ' : '.'}
-              </span>
-            ))}
-          </p>
-          <p className="text-bg/80 mt-2 text-xs leading-relaxed">
-            {footer.videoCredit}{' '}
-            <a
-              href={media.heroVideo.credit.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-bg decoration-bg/30 underline underline-offset-2"
-            >
-              {media.heroVideo.credit.name}
-            </a>{' '}
-            {footer.videoSource} {footer.musicCredit}{' '}
+          {/* Only the music needs a credit (CC BY 3.0). Unsplash and Pexels don't require one;
+              their credits stay on record in content/photos.ts and content/media.ts. */}
+          <p className="text-bg/70 mt-4 text-xs leading-relaxed">
+            {footer.musicCredit}{' '}
             <a
               href={media.heroMusic.url}
               target="_blank"

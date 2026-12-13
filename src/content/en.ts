@@ -232,9 +232,6 @@ export const footer = {
     'Spiritual direction is not a crisis service. If you are in crisis in the US, call or text 988. In an emergency, call 911.',
   navTitle: 'Explore',
   contactTitle: 'Contact',
-  photoCredits: 'Photos from Unsplash by',
-  videoCredit: 'Video by',
-  videoSource: 'on Pexels.',
   musicCredit: 'Music:',
   performedBy: 'performed by',
 };

@@ -20,19 +20,18 @@ describe('App', () => {
     ]);
   });
 
-  it('credits the hero video and the CC BY music in the footer', () => {
+  it('keeps the required CC BY credit for the music in the footer', () => {
     render(<App />);
     const footer = screen.getByRole('contentinfo');
-    expect(footer.querySelector('a[href*="pexels.com/video/"]')).not.toBeNull();
     expect(footer.querySelector('a[href*="creativecommons.org/licenses/by/3.0"]')).not.toBeNull();
+    expect(footer).toHaveTextContent(/Kevin MacLeod/);
   });
 
-  it('credits every photographer in the footer', () => {
+  it('leaves optional stock credits (Unsplash, Pexels) out of the footer', () => {
     render(<App />);
     const footer = screen.getByRole('contentinfo');
-    expect(
-      footer.querySelectorAll('a[href^="https://unsplash.com/photos/"]').length,
-    ).toBeGreaterThan(0);
+    expect(footer.querySelector('a[href*="unsplash.com"]')).toBeNull();
+    expect(footer.querySelector('a[href*="pexels.com"]')).toBeNull();
   });
 
   it('has exactly one h1', () => {
