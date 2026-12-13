@@ -1,17 +1,25 @@
-import { render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { hero } from '@/content/en';
 import { mockMatchMedia } from '@/test/matchMedia';
 import { Hero } from '../components/Hero';
-import { HERO_DESKTOP_QUERY, HERO_VIDEO_QUERY } from '../components/HeroMedia';
+import {
+  HERO_DESKTOP_QUERY,
+  HERO_VIDEO_QUERY,
+  MUSIC_HINT_DELAY,
+  MUSIC_HINT_DURATION,
+} from '../components/HeroMedia';
 
 describe('Hero', () => {
   beforeEach(() => {
     vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue(undefined);
     vi.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(() => {});
   });
-  afterEach(() => vi.restoreAllMocks());
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.useRealTimers();
+  });
 
   it('has the single page heading and the two calls to action', () => {
     render(<Hero />);
@@ -57,5 +65,25 @@ describe('Hero', () => {
       'aria-pressed',
       'true',
     );
+  });
+
+  it('invites people to the music for a few seconds, then steps aside', () => {
+    vi.useFakeTimers();
+    render(<Hero />);
+    const hint = screen.getByTestId('music-hint');
+    expect(hint).toHaveAttribute('aria-hidden');
+    expect(hint).toHaveAttribute('data-state', 'hidden');
+    act(() => vi.advanceTimersByTime(MUSIC_HINT_DELAY));
+    expect(hint).toHaveAttribute('data-state', 'shown');
+    act(() => vi.advanceTimersByTime(MUSIC_HINT_DURATION));
+    expect(hint).toHaveAttribute('data-state', 'hidden');
+  });
+
+  it('hides the invitation as soon as the music is turned on', () => {
+    vi.useFakeTimers();
+    render(<Hero />);
+    act(() => vi.advanceTimersByTime(MUSIC_HINT_DELAY));
+    fireEvent.click(screen.getByRole('button', { name: hero.controls.musicOn }));
+    expect(screen.getByTestId('music-hint')).toHaveAttribute('data-state', 'hidden');
   });
 });

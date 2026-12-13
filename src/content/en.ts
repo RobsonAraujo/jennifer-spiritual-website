@@ -35,6 +35,8 @@ export const hero = {
     label: 'Hero video and music',
     musicOn: 'Play calm music',
     musicOff: 'Pause music',
+    /** Short invitation shown once under the volume icon */
+    musicHint: 'Play calm music',
     videoPause: 'Pause video',
     videoPlay: 'Play video',
   },
